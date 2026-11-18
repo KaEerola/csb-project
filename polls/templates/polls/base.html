@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Polls{% endblock %}</title>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'polls:index' %}">Home</a></li>
+            {% if user.is_authenticated %}
+            <li>User: {{ user.get_username }}</li>
+            {% else %}
+            <li>Not logged in</li>
+            <li><a href="{% url 'polls:register' %}">Register</a></li>
+            <li><a href="{% url 'polls:login' %}">Login</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div id="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
