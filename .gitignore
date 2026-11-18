@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local database (reviewers create their own with migrate)
+db.sqlite3
+
+# Secrets and logs
+.env
+*.log
+
+# macOS
+.DS_Store
