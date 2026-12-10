@@ -12,6 +12,7 @@
             <li><a href="{% url 'polls:index' %}">Home</a></li>
             {% if user.is_authenticated %}
             <li>User: {{ user.get_username }}</li>
+            <li><a href="{% url 'polls:create' %}">Create poll</a></li>
             {% else %}
             <li>Not logged in</li>
             <li><a href="{% url 'polls:register' %}">Register</a></li>

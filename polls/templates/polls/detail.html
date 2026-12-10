@@ -5,6 +5,14 @@
 {% block content %}
 
 <h1>{{ question.question_text }}</h1>
+<p>Owner: {% if question.owner %}{{ question.owner.get_username }}{% else %}Unassigned{% endif %}</p>
+
+{% if user.is_authenticated and question.owner_id == user.id %}
+<p>
+    <a href="{% url 'polls:edit' question.id %}">Edit poll</a>
+    <a href="{% url 'polls:delete' question.id %}">Delete poll</a>
+</p>
+{% endif %}
 
 {% if error_message %}<p><strong>{{ error_message }}</strong></p>{% endif %}
 

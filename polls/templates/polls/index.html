@@ -6,7 +6,10 @@
 {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}
-        <li><a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a></li>
+        <li>
+            <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a>
+            — Owner: {% if question.owner %}{{ question.owner.get_username }}{% else %}Unassigned{% endif %}
+        </li>
     {% endfor %}
     </ul>
 {% else %}

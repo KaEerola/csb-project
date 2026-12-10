@@ -1,0 +1,19 @@
+{% extends "polls/base.html" %}
+
+{% block title %}{% if is_new %}Create poll{% else %}Edit poll{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if is_new %}Create poll{% else %}Edit poll{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {{ choice_formset.management_form }}
+    {% if choice_formset.non_form_errors %}
+        <div>{{ choice_formset.non_form_errors }}</div>
+    {% endif %}
+    {% for choice_form in choice_formset %}
+        {{ choice_form.as_p }}
+    {% endfor %}
+    <button type="submit">Save poll</button>
+</form>
+{% endblock %}
