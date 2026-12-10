@@ -3,6 +3,13 @@
 {% block title %}Polls Index{% endblock %}
 
 {% block content %}
+<form method="get" action="{% url 'polls:index' %}">
+    <label for="search-query">Search polls</label>
+    <input id="search-query" type="search" name="q" value="{{ search_query }}">
+    <button type="submit">Search</button>
+    {% if search_query %}<a href="{% url 'polls:index' %}">Clear</a>{% endif %}
+</form>
+
 {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}
@@ -13,7 +20,11 @@
     {% endfor %}
     </ul>
 {% else %}
-    <p>No polls are available.</p>
+    {% if search_query %}
+        <p>No polls match "{{ search_query }}".</p>
+    {% else %}
+        <p>No polls are available.</p>
+    {% endif %}
 {% endif %}
 
 {% endblock %}

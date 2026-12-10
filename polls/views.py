@@ -12,8 +12,19 @@ from .models import Question, Choice
 
 
 def index(request):
-    latest_question_list = Question.objects.select_related('owner').order_by('-pub_date')[:5]
-    context = {'latest_question_list': latest_question_list}
+    search_query = request.GET.get('q', '').strip()
+    questions = Question.objects.select_related('owner').order_by('-pub_date')
+    if search_query:
+        # OWASP A03 fix would be to use the ORM's filter method instead of raw SQL to prevent SQL injection
+        sql = "SELECT * FROM polls_question WHERE question_text LIKE '%%"+search_query+"%%' ORDER BY pub_date DESC"
+        questions = Question.objects.raw(sql)
+        # questions = questions.filter(question_text__icontains=search_query)
+    else:
+        questions = questions[:5]
+    context = {
+        'latest_question_list': questions,
+        'search_query': search_query,
+    }
     return render(request, 'polls/index.html', context)
 
 
@@ -56,7 +67,7 @@ def create_question(request):
 
 @login_required(login_url='polls:login')
 def edit_question(request, question_id):
-    # fix would be to add owner=request.user into the get_object_or_404 call to ensure that only the owner can edit their question
+    # OWASP A01 fix would be to add owner=request.user into the get_object_or_404 call to ensure that only the owner can edit their question
     question = get_object_or_404(Question, pk=question_id)
     # question = get_object_or_404(Question, pk=question_id, owner=request.user)
     return question_form(request, question)
@@ -90,7 +101,7 @@ def question_form(request, question=None):
 
 @login_required(login_url='polls:login')
 def delete_question(request, question_id):
-    # fix would be to add owner=request.user into the get_object_or_404 call to ensure that only the owner can delete their question
+    # OWASP A01 fix would be to add owner=request.user into the get_object_or_404 call to ensure that only the owner can delete their question
     question = get_object_or_404(Question, pk=question_id)
     # question = get_object_or_404(Question, pk=question_id, owner=request.user)
     if request.method == 'POST':
