@@ -5,6 +5,8 @@ Create a new folder and clone the repository:
 
 `$ git clone git@github.com:KaEerola/csb-project.git`
 
+Go to the correct folder using cd
+
 Then start up a virtual environment, without it the later commands may not work as intended. 
 
 After that install the requirements from requirements.txt:
