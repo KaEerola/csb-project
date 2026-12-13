@@ -123,9 +123,9 @@ def register(request):
         form = UserCreationForm()
     return render(request, 'polls/register.html', {'form': form})
 
+# OWASP A09 fix would be to log failed login attempts so that the admin can see them, for brute force attacks.
 # from logging import getLogger
 # logger = getLogger(__name__)
-
 def login_view(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
