@@ -17,7 +17,7 @@ After that run the migrations:
 
 After that create a superuser for the testing of flaw 2:
 
-`$ python manage.py migrate`
+`$ python manage.py createsuperuser`
 
 Then start the server using:
 
